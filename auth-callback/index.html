@@ -1,1 +1,93 @@
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <title>حساباتي - استعادة الحساب</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      box-sizing: border-box;
+      background: #0B3D2E;
+      font-family: Arial, sans-serif;
+    }
+    .card {
+      max-width: 420px;
+      width: 100%;
+      padding: 28px 22px;
+      border-radius: 20px;
+      background: #F5F0E3;
+      text-align: center;
+    }
+    h2 { color: #0B3D2E; }
+    p { color: #40564b; line-height: 1.8; }
+    a {
+      display: block;
+      margin-top: 22px;
+      padding: 15px;
+      border-radius: 12px;
+      background: #0B3D2E;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .error {
+      display: none;
+      color: #a12626;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h2>حساباتي</h2>
+    <p id="message">جارٍ تجهيز استعادة الحساب...</p>
+    <p id="error" class="error"></p>
+    <a id="openApp" href="ma.hesabati.preview://auth-callback">
+      فتح تطبيق حساباتي
+    </a>
+  </main>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(
+        (window.location.hash || "").replace(/^#/, "")
+      );
+
+      const message = document.getElementById("message");
+      const error = document.getElementById("error");
+      const button = document.getElementById("openApp");
+
+      const accessToken = params.get("access_token");
+      const refreshToken = params.get("refresh_token");
+      const type = params.get("type");
+      const errorCode = params.get("error_code");
+
+      if (errorCode || !accessToken) {
+        message.textContent = "تعذر فتح رابط استعادة الحساب.";
+        error.style.display = "block";
+        error.textContent =
+          "قد يكون الرابط منتهي الصلاحية. اطلب رابط استعادة جديداً.";
+        return;
+      }
+
+      const appUrl =
+        "ma.hesabati.preview://auth-callback" +
+        window.location.hash;
+
+      button.href = appUrl;
+      message.textContent =
+        "اضغط على الزر لفتح حساباتي وإكمال استعادة كلمة المرور.";
+
+      window.location.replace(appUrl);
+    })();
+  </script>
+</body>
+</html>
